@@ -4,7 +4,6 @@ import { crx } from '@crxjs/vite-plugin';
 import manifest from './manifest.json';
 import svgr from 'vite-plugin-svgr';
 
-// https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     react(),
@@ -17,14 +16,15 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        board: 'board.html',
         popup: 'index.html',
-        content: 'src/content/index.tsx',
+        injector: 'src/content/injector.ts',
         background: 'src/background/index.ts',
       },
       output: {
         entryFileNames: `assets/[name].js`,
-        chunkFileNames: `assets/[name].js`,
-        assetFileNames: `assets/[name].[ext]`,
+        chunkFileNames: `assets/[name]-[hash].js`,
+        assetFileNames: `assets/[name]-[hash].[ext]`,
       }
     },
   },

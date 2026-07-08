@@ -15,19 +15,19 @@
     "service_worker": "src/background/index.ts",
     "type": "module"
   },
+  "action": {
+    "default_title": "Toggle GestureBoard"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["src/content/index.tsx"]
+      "js": ["src/content/injector.ts"]
     }
   ],
-  "action": {
-    "default_popup": "index.html",
-    "default_title": "Open GestureBoard"
-  },
   "web_accessible_resources": [
     {
       "resources": [
+        "board.html",
         "assets/*",
         "models/*"
       ],
